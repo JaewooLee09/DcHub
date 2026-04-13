@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "DcHub",
+  "description": "여러 디시 갤러리 글을 한 리스트에서 모아보는 통합 허브",
+  "version": "1.0.0",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.dcinside.com/*"],
+      "js": ["preview.js"],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "DcHub",
+    "default_popup": "popup.html"
+  }
+}
